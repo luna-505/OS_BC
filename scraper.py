@@ -54,7 +54,7 @@ def to_markdown(article: dict) -> str:
     )
     return header + body_md + "\n"
 
-def main() -> None: 
+def scrape() -> None: 
     OUT_DIR.mkdir(exist_ok=True)
     articles = fetch_article(API_URL)
     print(f"Fetched {len(articles)} articles from the API")
@@ -66,5 +66,4 @@ def main() -> None:
         saved += 1 
     print(f"Saved {saved} files to {OUT_DIR}")
 
-if __name__ == "__main__":
-    main()
+scrape()
