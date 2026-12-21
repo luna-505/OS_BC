@@ -4,7 +4,7 @@ from markdownify import markdownify as md
 from bs4 import BeautifulSoup
 
 API_URL = "https://support.optisigns.com/api/v2/help_center/articles.json?per_page=100"
-OUT_DIR = Path("markdown_articles")
+OUT_DIR = Path("articles")
 
 def fetch_article(url: str = API_URL) -> list[dict]: 
     articles = []
