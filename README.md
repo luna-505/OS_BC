@@ -1,7 +1,3 @@
-# OptiBot Mini-Clone
-Scrapes support.optisigns.com, converts articles to Markdown, and uploads
-new or changed ones to a Gemini File Search store.
-
 ## Setup
 Requires Docker, Python 3.15 and a Gemini API key.
 
