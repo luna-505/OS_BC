@@ -66,4 +66,5 @@ def scrape() -> None:
         saved += 1 
     print(f"Saved {saved} files to {OUT_DIR}")
 
-scrape()
+if __name__ == "__main__":
+    scrape()

@@ -27,7 +27,7 @@ SYSTEM_PROMPT = """You are OptiBot, the customer-support bot for OptiSigns.com.
 - Max 5 bullet points; else link to the doc.
 - Cite up to 3 "Article URL:" lines per reply."""
 
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+client = genai.Client(api_key=os.environ["API_KEY"])
 
 MAX_WORKERS = 5
 
