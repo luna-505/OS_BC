@@ -1,0 +1,36 @@
+name: Daily article sync
+
+on:
+  schedule:
+    - cron: "17 2 * * *"   # 02:17 UTC = 09:17 in Vietnam
+  workflow_dispatch:        # adds a "Run workflow" button
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-sync         # never run two uploads at once
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build -t article-sync .
+
+      - name: Run job
+        shell: bash          # enables pipefail, so a crash still fails the run
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+        run: docker run --rm -e API_KEY -e PYTHONUNBUFFERED=1 article-sync 2>&1 | tee last_run.log
+
+      - name: Save log as artifact
+        if: always()         # keep the log even when the job fails
+        uses: actions/upload-artifact@v7
+        with:
+          name: last-run-log
+          path: last_run.log
+          retention-days: 90
