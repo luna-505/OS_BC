@@ -1,8 +1,8 @@
 ## Setup
 Requires Docker, Python 3.15 and a Gemini API key.
 
-    git clone https://github.com/luna-505/OS_BotClone
-    cd OS_BotClone
+    git clone https://github.com/luna-505/OS_BC
+    cd OS_BC
     cp .env.sample .env 
 Then set API_KEY in .env
 
@@ -26,7 +26,7 @@ crosses a chunk boundary isn't lost.
 ## Daily job logs
 
 The scraper-uploader runs once a day on GitHub Actions:
-[View run logs](<https://github.com/luna-505/OS_BotClone/actions/workflows/daily.yml>)
+[View run logs](<https://github.com/luna-505/OS_BC/actions/workflows/daily.yml>)
 
 ## Screenshot
 
